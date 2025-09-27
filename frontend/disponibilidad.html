@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Salud</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+     <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="heart-icon"></div>
+                <h2>SALUD</h2>
+            </div>
+            <nav>
+                <ul>
+                 <li><a href="/dashboard"><span class="icon">🏠</span> Inicio</a></li>
+                    <li><a href="/reportar-sintomas">
+                        <span class="icon">📋</span>
+                        Reportar síntomas
+                    </a></li>
+                    <li><a href="/admin-campanas">
+                        <span class="icon">💉</span>
+                        Campañas de vacunación
+                    </a></li>
+                    <li><a href="/graficas">
+                        <span class="icon">📊</span>
+                        Gráficos y estadísticas
+                    </a></li>
+                    <li id="menu-proyecciones">
+                    <a href="#proyecciones">
+                        <span class="icon">📈</span>
+                        Proyecciones de atención
+                    </a>
+                    </li>
+                    <li><a href="/disponibilidad">
+                        <span class="icon">🏥</span>
+                        Disponibilidad de servicios
+                    </a></li>
+                    <li><a href="/">
+                        <span class="icon">🚪</span>
+                        Cerrar sesión
+                    </a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1> <span ></span></h1>
+                        <div class="user-info">
+          <span>👤</span>
+          <span id="nombreUsuario">Administrador</span>
+        </div>
+            </header>
+<div class="welcome-section">
+                <h2>Bienvenido al graficos</h2>
+                <p>Aquí puedes reportar síntomas, consultar campañas de vacunación y encontrar instituciones de salud cerca de ti. Tu participación contribuye a mantener a toda la comunidad saludable.</p>
+</div>                                      
+                <div id="iframe-admin">
+  <iframe title="Servicios disponibles_admin" width="1000" height="600" 
+    src="https://app.powerbi.com/view?r=eyJrIjoiZWRlMTI3M2QtMmYwMy00MTA2LWIyNjAtZjI1ZTFjM2Y4OWYzIiwidCI6Ijk5YzY3NGNhLWMwYzctNDkwYS1hZThmLTE2MTcyNjM2ZjMxYiIsImMiOjR9" 
+    frameborder="0" allowFullScreen="true">
+  </iframe>
+</div>
+
+<!-- Solo usuario -->
+<div id="iframe-usuario">
+  <iframe title="servicios_ips_disponibles_usuario" width="1000" height="600" 
+    src="https://app.powerbi.com/view?r=eyJrIjoiY2E0MjBlNDUtZGFmMy00MTIzLWE0ZmEtYzk2NjQ2ZTA5YzgxIiwidCI6Ijk5YzY3NGNhLWMwYzctNDkwYS1hZThmLTE2MTcyNjM2ZjMxYiIsImMiOjR9" 
+    frameborder="0" allowFullScreen="true">
+  </iframe>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // Mostrar nombre según login
+    const nombreUsuario = localStorage.getItem("usuario") || "Usuario";
+    document.getElementById("nombreUsuario").textContent = nombreUsuario;
+
+    // Obtener rol
+    const rol = localStorage.getItem("rol");
+
+    // Ocultar Proyecciones si no es admin
+    const menuProyecciones = document.getElementById("menu-proyecciones");
+    if (rol !== "admin" && menuProyecciones) {
+        menuProyecciones.style.display = "none";
+    }
+
+    // Mostrar solo el iframe correcto según rol
+    const iframeAdmin = document.getElementById("iframe-admin");
+    const iframeUsuario = document.getElementById("iframe-usuario");
+
+    if (rol === "admin") {
+        if (iframeUsuario) iframeUsuario.style.display = "none";
+    } else {
+        if (iframeAdmin) iframeAdmin.style.display = "none";
+    }
+});
+
+// Marcar activo en menú según URL actual
+document.addEventListener("DOMContentLoaded", () => {
+    const currentPath = window.location.pathname;
+    document.querySelectorAll('nav a').forEach(link => {
+        if (link.getAttribute("href") === currentPath) {
+            link.classList.add("active");
+        } else {
+            link.classList.remove("active");
+        }
+    });
+});
+</script>
+

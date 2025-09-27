@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Salud</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="heart-icon"></div>
+                <h2>SALUD</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="/dashboard"><span class="icon">🏠</span> Inicio</a></li>
+                    <li><a href="/reportar-sintomas"><span class="icon">📋</span> Reportar síntomas</a></li>
+                    <li><a href="/admin-campanas"><span class="icon">💉</span> Campañas de vacunación</a></li>
+                    <li><a href="/graficas"><span class="icon">📊</span> Gráficos y estadísticas</a></li>
+                        <li id="menu-proyecciones">
+                        <a href="#proyecciones"><span class="icon">📈</span> Proyecciones de atención</a>
+                        </li>
+                    <li><a href="/disponibilidad"><span class="icon">🏥</span> Disponibilidad de servicios</a></li>
+                    <li><a href="/"><span class="icon">🚪</span> Cerrar sesión</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1><span></span></h1>
+                <div class="user-info">
+                    <span>👤</span>
+                    <span id="nombreUsuario">Administrador</span>
+                </div>
+            </header>
+
+            <div class="welcome-section">
+                <h2>Atención de demanda de servicios de salud</h2>
+                <p>Historicos de servicios de salud  focal 2022-2024.</p>
+            </div>  
+
+            <div class="back-arrow">
+                <a href="/graficas" class="back-link">← Volver a Gráficos y Estadísticas</a>
+            </div>
+
+            <iframe title="DASHBOARD2" width="1000" height="600" src="https://app.powerbi.com/view?r=eyJrIjoiYWQxNmExMGEtMmRhYi00ZTE2LWIzOGYtN2EyY2MwNjg0MTY5IiwidCI6Ijk5YzY3NGNhLWMwYzctNDkwYS1hZThmLTE2MTcyNjM2ZjMxYiIsImMiOjR9" frameborder="0" allowFullScreen="true"></iframe>
+    </div>
+</body>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // Mostrar el nombre de usuario desde el login
+    const nombreUsuario = localStorage.getItem("usuario") || "Usuario";
+    document.getElementById("nombreUsuario").textContent = nombreUsuario;
+
+    // Ocultar Proyecciones si no es admin
+    const rol = localStorage.getItem("rol");
+    const menuProyecciones = document.getElementById("menu-proyecciones");
+    if (rol !== "admin" && menuProyecciones) {
+        menuProyecciones.style.display = "none";
+    }
+});
+</script>
+</html>

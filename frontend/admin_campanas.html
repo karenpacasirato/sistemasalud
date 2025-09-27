@@ -1,0 +1,362 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestionar Campañas - Sistema de Salud</title>
+    <link rel="stylesheet" href="/css/admin_campanas.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="heart-icon"></div>
+                <h2>SALUD</h2>
+            </div>
+            <nav>
+                <ul>
+                 <li><a href="/dashboard"><span class="icon">🏠</span> Inicio</a></li>
+                    <li><a href="/reportar-sintomas">
+                        <span class="icon">📋</span>
+                        Reportar síntomas
+                    </a></li>
+                    <li><a href="/admin-campanas">
+                        <span class="icon">💉</span>
+                        Campañas de vacunación
+                    </a></li>
+                    <li><a href="/graficas">
+                        <span class="icon">📊</span>
+                        Gráficos y estadísticas
+                    </a></li>
+                    <li id="menu-proyecciones">
+                      <a href="#proyecciones">
+                        <span class="icon">📈</span>
+                        Proyecciones de atención
+                      </a>
+                    </li>
+                    <li><a href="/disponibilidad">
+                        <span class="icon">🏥</span>
+                        Disponibilidad de servicios
+                    </a></li>
+                    <li><a href="/">
+                        <span class="icon">🚪</span>
+                        Cerrar sesión
+                    </a></li>
+                </ul>
+            </nav>
+        </aside>
+
+     <main class="main-content">
+      <header>
+        <h1>Gestionar Campañas de Vacunación</h1>
+        <div class="user-info">
+          <span>👤</span>
+          <span id="nombreUsuario">Administrador</span>
+        </div>
+      </header>
+
+      <!-- Formulario -->
+      <div class="form-container" id="formulario-campanas">
+        <div class="form-header">
+          <h2>Registrar campaña de vacunación</h2>
+          <p>Complete los datos para planificar una nueva campaña de salud</p>
+        </div>
+
+        <form id="campaignForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nombreCampana">📌 Nombre de la campaña</label>
+              <input type="text" id="nombreCampana" name="nombre_campana" class="form-control" 
+                     placeholder="Ejemplo: Vacunación contra influenza 2025" required>
+            </div>
+
+            <div class="form-group">
+              <label for="fechaInicio">📅 Fecha de inicio</label>
+              <input type="date" id="fechaInicio" name="fecha_inicio" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+              <label for="fechaFin">📅 Fecha de fin</label>
+              <input type="date" id="fechaFin" name="fecha_fin" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+              <label for="departamento">📍 Departamento</label>
+              <select id="departamento" name="departamento" class="form-control" required>
+                <option value="">Seleccione un departamento</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="municipio">📍 Municipio</label>
+              <select id="municipio" name="municipio" class="form-control" required>
+                <option value="">Seleccione un municipio</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="direccion">📍 Dirección</label>
+              <input type="text" id="direccion" name="direccion" class="form-control" 
+                     placeholder="Dirección del punto de vacunación">
+            </div>
+
+            <div class="form-group">
+              <label for="tipoVacuna">💉 Tipo de vacuna</label>
+              <select id="tipoVacuna" name="tipo_vacuna" class="form-control" required>
+                <option value="">Seleccione el tipo</option>
+                <option value="COVID-19">COVID-19</option>
+                <option value="Influenza">Influenza</option>
+                <option value="Fiebre Amarilla">Fiebre Amarilla</option>
+                <option value="Hepatitis B">Hepatitis B</option>
+                <option value="HPV">HPV</option>
+                <option value="Triple Viral">Triple Viral</option>
+                <option value="Tdap">Tdap</option>
+                <option value="Meningococo">Meningococo</option>
+                <option value="Neumococo">Neumococo</option>
+                <option value="Otra">Otra</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="poblacion">👥 Población objetivo</label>
+              <select id="poblacion" name="poblacion" class="form-control" required>
+                <option value="">Seleccione la población</option>
+                <option value="Niños">Niños</option>
+                <option value="Adolescentes">Adolescentes</option>
+                <option value="Adultos">Adultos</option>
+                <option value="Ancianos">Ancianos</option>
+                <option value="Mujeres">Mujeres</option>
+                <option value="Mujeres embarazadas">Mujeres embarazadas</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="metaEstimada">📊 Meta estimada (personas)</label>
+              <input type="number" id="metaEstimada" name="meta_estimada" class="form-control" 
+                     placeholder="Número de personas a vacunar" min="1" required>
+            </div>
+
+            <div class="form-group">
+              <label for="estado">📊 Estado</label>
+              <select id="estado" name="estado" class="form-control" required>
+                <option value="Activa">Activa</option>
+                <option value="Realizada">Realizada</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="descripcion">📝 Observaciones</label>
+              <textarea id="descripcion" name="descripcion" class="form-control" 
+                        placeholder="Comentarios adicionales (opcional)"></textarea>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary">💾 Registrar campaña</button>
+            <button type="button" class="btn btn-secondary" onclick="limpiarFormulario()">🔄 Limpiar</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Lista de campañas -->
+      <div class="campaigns-section">
+        <div class="campaigns-header">
+          <h3>Campañas registradas</h3>
+          <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filtrarCampanas('todas')">Todas</button>
+            <button class="filter-btn" onclick="filtrarCampanas('Activa')">Activas</button>
+            <button class="filter-btn" onclick="filtrarCampanas('Realizada')">Realizadas</button>
+          </div>
+        </div>
+
+        <div class="campaigns-table">
+          <table id="campaignsTable">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Fechas</th>
+                <th>Ubicación</th>
+                <th>Direccion</th>
+                <th>Tipo</th>                
+                <th>Población</th>
+                <th>Estado</th>
+                <th>Meta</th>
+                <th id="col-acciones">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="campaignsTableBody">
+              <tr>
+                <td colspan="8">
+                  <div class="loading">
+                    <div class="loading-spinner"></div>
+                    <p>Cargando campañas...</p>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      cargarDepartamentos();
+      cargarCampanas();
+    });
+
+    async function cargarDepartamentos() {
+      let res = await fetch("/api/departamentos");
+      let data = await res.json();
+      if (data.success) {
+        let depSelect = document.getElementById("departamento");
+        data.departamentos.forEach(dep => {
+          let opt = document.createElement("option");
+          opt.value = dep;
+          opt.textContent = dep;
+          depSelect.appendChild(opt);
+        });
+      }
+    }
+
+    document.getElementById("departamento").addEventListener("change", async (e) => {
+      let dep = e.target.value;
+      let munSelect = document.getElementById("municipio");
+      munSelect.innerHTML = "<option value=''>Seleccione un municipio</option>";
+      if (!dep) return;
+
+      let res = await fetch(`/api/municipios/${dep}`);
+      let data = await res.json();
+      if (data.success) {
+        data.municipios.forEach(mun => {
+          let opt = document.createElement("option");
+          opt.value = mun;
+          opt.textContent = mun;
+          munSelect.appendChild(opt);
+        });
+      }
+    });
+
+    document.getElementById("campaignForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      let formData = Object.fromEntries(new FormData(e.target).entries());
+
+      let res = await fetch("/api/admin/crear-campana", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData)
+      });
+
+      let data = await res.json();
+      alert(data.message || (data.success ? "Campaña registrada" : "Error"));
+      if (data.success) {
+        e.target.reset();
+        cargarCampanas();
+      }
+    });
+
+    async function cargarCampanas() {
+      let res = await fetch("/api/campañas");
+      let data = await res.json();
+      let tbody = document.getElementById("campaignsTableBody");
+      tbody.innerHTML = "";
+
+      const rol = localStorage.getItem("rol");
+
+      data.forEach(c => {
+        let tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${c.nombre_campana}</td>
+          <td>${c.fecha_inicio} - ${c.fecha_fin}</td>
+          <td>${c.departamento}, ${c.municipio}</td>
+          <td>${c.direccion}, ${c.direccion}</td>
+          <td>${c.tipo_vacuna}</td>
+          <td>${c.poblacion}</td>
+          <td>${c.estado}</td>
+          <td>${c.meta_estimada}</td>
+      ${rol === "admin" 
+          ? `<td class="celda-acciones"><button onclick="cambiarEstado(${c.id}, '${c.estado}')">Cambiar estado</button></td>` 
+          : ""} 
+    `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function cambiarEstado(id, estadoActual) {
+      let nuevo = estadoActual === "Activa" ? "Realizada" : "Activa";
+      let res = await fetch(`/api/campañas/${id}/estado`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ estado: nuevo })
+      });
+      let data = await res.json();
+      alert(data.message);
+      if (data.success) cargarCampanas();
+    }
+
+    function filtrarCampanas(filtro) {
+      let filas = document.querySelectorAll("#campaignsTableBody tr");
+      filas.forEach(f => {
+        let estado = f.children[5]?.textContent;
+        f.style.display = (filtro === "todas" || estado === filtro) ? "" : "none";
+      });
+    }
+
+    function limpiarFormulario() {
+      document.getElementById("campaignForm").reset();
+    }
+  </script>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+    const rol = localStorage.getItem("rol"); // recuperar el rol guardado en login
+    const menuProyecciones = document.getElementById("menu-proyecciones");
+
+    // Si el rol es "usuario", ocultar el menú de Proyecciones
+    if (rol !== "admin" && menuProyecciones) {
+        menuProyecciones.style.display = "none";
+    }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+    const usuario = localStorage.getItem("usuario") || "Usuario";
+    const rol = localStorage.getItem("rol") || "usuario";
+
+    // Mostrar nombre de usuario + rol
+    document.getElementById("nombreUsuario").textContent = usuario + " (" + rol + ")";
+    
+    // --- Reglas de visibilidad ---
+    const menuProyecciones = document.getElementById("menu-proyecciones");
+    if (rol !== "admin" && menuProyecciones) {
+        menuProyecciones.style.display = "none";
+    }
+
+    const formulario = document.getElementById("formulario-campanas");
+    if (rol !== "admin" && formulario) {
+        formulario.style.display = "none";
+    }
+
+    if (rol !== "admin") {
+        const colAcciones = document.getElementById("col-acciones");
+        if (colAcciones) colAcciones.style.display = "none";
+
+        document.querySelectorAll(".celda-acciones").forEach(td => {
+            td.style.display = "none";
+        });
+    }
+});
+    document.addEventListener("DOMContentLoaded", () => {
+        const currentPath = window.location.pathname;
+        document.querySelectorAll('nav a').forEach(link => {
+            if (link.getAttribute("href") === currentPath) {
+                link.classList.add("active");
+            } else {
+                link.classList.remove("active");
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

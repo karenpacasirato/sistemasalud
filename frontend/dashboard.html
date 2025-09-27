@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Salud</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="heart-icon"></div>
+                <h2>SALUD</h2>
+            </div>
+            <nav>
+                <ul>
+                 <li><a href="/dashboard"><span class="icon">🏠</span> Inicio</a></li>
+                    <li><a href="/reportar-sintomas">
+                        <span class="icon">📋</span>
+                        Reportar síntomas
+                    </a></li>
+                    <li><a href="/admin-campanas">
+                        <span class="icon">💉</span>
+                        Campañas de vacunación
+                    </a></li>
+                    <li><a href="/graficas">
+                        <span class="icon">📊</span>
+                        Gráficos y estadísticas
+                    </a></li>
+                        <li>
+                        <a href="/proyeccion" id="proyecciones-link">
+                            <span class="icon">📈</span>
+                            Proyecciones de atención
+                        </a>
+                        </li>
+                    <li><a href="/disponibilidad">
+                        <span class="icon">🏥</span>
+                        Disponibilidad de servicios
+                    </a></li>
+                    <li><a href="/">
+                        <span class="icon">🚪</span>
+                        Cerrar sesión
+                    </a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1> <span ></span></h1>
+                        <div class="user-info">
+          <span>👤</span>
+          <span id="nombreUsuario">Administrador</span>
+        </div>
+            </header>
+<div class="welcome-section">
+                <h2>Bienvenido al Sistema de Salud</h2>
+                <p>Aquí puedes reportar síntomas, consultar campañas de vacunación y encontrar instituciones de salud cerca de ti. Tu participación contribuye a mantener a toda la comunidad saludable.</p>
+            </div>
+            <section class="cards-grid">
+                <div class="card" onclick="location.href='/reportar-sintomas'">
+                    <div class="card-icon">📋</div>
+                    <h3>Registrar síntomas en tu zona</h3>
+                    <p>Reporta síntomas de enfermedades en tu área geográfica</p>
+                </div>
+
+                <div class="card" onclick="location.href='/admin-campanas'">
+                    <div class="card-icon">🏥</div>
+                    <h3>campañas de vacunación</h3>
+                    <p>Consulta las campañas de vacunación creadas</p>
+                </div>
+
+                <div class="card" onclick="location.href='/graficas'">
+                    <div class="card-icon">📊</div>
+                    <h3>Gráficos y estadísticas</h3>
+                    <p>Consulta gráficos estadísticos acerca de atención en salud en los departamentos de Boyacá y Cundinamarca.</p>
+                </div>
+                
+                <div class="card" onclick="location.href='/disponibilidad'">
+                    <div class="card-icon">🏥</div>
+                    <h3>Disponibilidad de servicios</h3>
+                    <p>Consulta la disponibilidad de servicios médicos cercanos</p>
+                </div>
+
+                <div class="card" onclick="location.href='#prediccion'">
+                    <div class="card-icon">📈</div>
+                    <h3>Predicción de atención mensual</h3>
+                    <p>Proyecciones de carga de trabajo y recursos necesarios</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Efectos de navegación
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Simulación de carga de nombre de usuario
+        document.addEventListener('DOMContentLoaded', function() {
+            const nombreUsuario = localStorage.getItem('nombreUsuario') || 'Usuario';
+            document.getElementById('nombreUsuario').textContent = nombreUsuario;
+        });
+
+        // Efectos de hover para las cards
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px)';
+            });
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+        document.addEventListener('DOMContentLoaded', function() {
+    // Mostrar el nombre de usuario
+    const usuario = localStorage.getItem("usuario") || "Usuario";
+    document.getElementById("nombreUsuario").textContent = usuario;
+
+    // Ajustar menú según rol
+    const rol = localStorage.getItem("rol");
+    const linkProyecciones = document.getElementById("proyecciones-link");
+
+    if (rol !== "admin" && linkProyecciones) {
+        linkProyecciones.style.display = "none"; // ocultar si no es admin
+    }
+});
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const currentPath = window.location.pathname;
+        document.querySelectorAll('nav a').forEach(link => {
+            if (link.getAttribute("href") === currentPath) {
+                link.classList.add("active");
+            } else {
+                link.classList.remove("active");
+            }
+        });
+    });
+    </script>
+</body>
+</html>

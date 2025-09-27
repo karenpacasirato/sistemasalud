@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar síntomas - Salud</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/css/reportar_sintomas.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="heart-icon"></div>
+                <h2>SALUD</h2>
+            </div>
+            <nav>
+                <ul>
+                 <li><a href="/dashboard"><span class="icon">🏠</span> Inicio</a></li>
+                    <li><a href="/reportar-sintomas">
+                        <span class="icon">📋</span>
+                        Reportar síntomas
+                    </a></li>
+                    <li><a href="/admin-campanas">
+                        <span class="icon">💉</span>
+                        Campañas de vacunación
+                    </a></li>
+                    <li><a href="/graficas">
+                        <span class="icon">📊</span>
+                        Gráficos y estadísticas
+                    </a></li>
+                        <li id="menu-proyecciones">
+                        <a href="#proyecciones">
+                            <span class="icon">📈</span>
+                            Proyecciones de atención
+                        </a>
+                        </li>
+                    <li><a href="/disponibilidad">
+                        <span class="icon">🏥</span>
+                        Disponibilidad de servicios
+                    </a></li>
+                    <li><a href="/">
+                        <span class="icon">🚪</span>
+                        Cerrar sesión
+                    </a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header>
+                <h1>Registrar síntomas en tu zona</h1>
+            
+            </header>
+
+            <div class="form-container">
+                <form id="symptomsForm">
+                    <!-- Nombre del usuario -->
+                    <div class="form-section">
+                        <h3>Nombre del usuario</h3>
+                        <div class="form-group">
+                            <input type="text" class="form-control" name="usuario" placeholder="Ingresa tu nombre" required>
+                        </div>
+                    </div>
+
+                    <!-- Ubicación -->
+                    <div class="form-section">
+                        <h3>Selecciona tu ubicación</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="departamentoSelect">Departamento</label>
+                                <div class="select-control">
+                                    <select class="form-control" name="departamento" id="departamentoSelect" required>
+                                        <option value="">Selecciona departamento</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="municipioSelect">Municipio</label>
+                                <div class="select-control">
+                                    <select class="form-control" name="municipio" id="municipioSelect" required disabled>
+                                        <option value="">Primero selecciona departamento</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Edad -->
+                    <div class="form-section">
+                        <h3>Edad del paciente</h3>
+                        <div class="form-group">
+                            <input type="number" class="form-control" name="edad" placeholder="Ingresa la edad" min="0" max="120" required>
+                        </div>
+                    </div>
+
+                    <!-- Síntomas frecuentes -->
+                    <div class="form-section">
+                        <h3>Síntomas frecuentes</h3>
+                        <div class="symptoms-grid">
+                            <div class="symptom-card" onclick="toggleSymptom(this)">
+                                <input type="checkbox" name="sintomas" value="fiebre">
+                                <div class="symptom-content">
+                                    <div class="symptom-icon">🌡️</div>
+                                    <div class="symptom-info">
+                                        <h4>Fiebre</h4>
+                                        <p>Temperatura corporal elevada</p>
+                                    </div>
+                                    <div class="custom-checkbox"></div>
+                                </div>
+                            </div>
+
+                            <div class="symptom-card" onclick="toggleSymptom(this)">
+                                <input type="checkbox" name="sintomas" value="tos">
+                                <div class="symptom-content">
+                                    <div class="symptom-icon">😷</div>
+                                    <div class="symptom-info">
+                                        <h4>Tos</h4>
+                                        <p>Tos seca o con flemas</p>
+                                    </div>
+                                    <div class="custom-checkbox"></div>
+                                </div>
+                            </div>
+
+                            <div class="symptom-card" onclick="toggleSymptom(this)">
+                                <input type="checkbox" name="sintomas" value="dificultad_respiratoria">
+                                <div class="symptom-content">
+                                    <div class="symptom-icon">💨</div>
+                                    <div class="symptom-info">
+                                        <h4>Dificultad respiratoria</h4>
+                                        <p>Falta de aire o respiración dificultosa</p>
+                                    </div>
+                                    <div class="custom-checkbox"></div>
+                                </div>
+                            </div>
+
+                            <div class="symptom-card" onclick="toggleSymptom(this)">
+                                <input type="checkbox" name="sintomas" value="dolor_muscular">
+                                <div class="symptom-content">
+                                    <div class="symptom-icon">💪</div>
+                                    <div class="symptom-info">
+                                        <h4>Dolor muscular</h4>
+                                        <p>Malestar y dolor en músculos</p>
+                                    </div>
+                                    <div class="custom-checkbox"></div>
+                                </div>
+                            </div>
+
+                            <div class="symptom-card" onclick="toggleSymptom(this)">
+                                <input type="checkbox" name="sintomas" value="fatiga">
+                                <div class="symptom-content">
+                                    <div class="symptom-icon">😴</div>
+                                    <div class="symptom-info">
+                                        <h4>Fatiga</h4>
+                                        <p>Cansancio extremo y debilidad</p>
+                                    </div>
+                                    <div class="custom-checkbox"></div>
+                                </div>
+                            </div>
+
+                            <!-- Otro síntoma -->
+                            <div class="symptom-card" onclick="toggleSymptom(this)">
+                                <input type="checkbox" name="sintomas" value="otro">
+                                <div class="symptom-content">
+                                    <div class="symptom-icon">🧠</div>
+                                    <div class="symptom-info">
+                                        <h4>Otro</h4>
+                                        <p>Especifica el síntoma</p>
+                                    </div>
+                                    <div class="custom-checkbox"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Campo para especificar otro síntoma -->
+                        <div class="form-group" id="otroSintomaGrupo" style="display: none; margin-top: 10px;">
+                            <label for="otroSintoma">¿Cuál otro síntoma?</label>
+                            <input type="text" class="form-control" name="otro_sintoma" id="otroSintoma" placeholder="Describe el síntoma adicional">
+                        </div>
+                    </div>
+
+                    <!-- Frecuencia -->
+                    <div class="form-section">
+                        <h3>Frecuencia de los síntomas</h3>
+                        <div class="form-group">
+                            <div class="select-control">
+                                <select class="form-control" name="frecuencia" required>
+                                    <option value="">Selecciona</option>
+                                    <option value="ocasional">Ocasional (1-2 veces por semana)</option>
+                                    <option value="frecuente">Frecuente (3-5 veces por semana)</option>
+                                    <option value="diario">Diario</option>
+                                    <option value="constante">Constante</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comentarios -->
+                    <div class="form-section">
+                        <h3>Comentarios adicionales</h3>
+                        <div class="form-group">
+                            <textarea class="form-control textarea-control" name="comentarios" placeholder="Ingresa comentarios adicionales si lo deseas"></textarea>
+                        </div>
+                    </div>
+
+                <div class="botonera">
+                    <button type="submit" class="submit-btn">Enviar reporte</button>
+                    <button type="button" class="show-chart-btn" onclick="mostrarGrafico()">Mostrar gráfico</button>
+                </div>
+                <div id="grafico-container" style="margin-top:20px;">
+    <canvas id="graficoSintomas"></canvas>
+</div>
+
+                <div id="graficoContainer" style="margin-top: 30px;">
+                    <canvas id="graficoBarras" width="800" height="400"></canvas>
+                    <canvas id="graficoHeatmap" width="800" height="400" style="margin-top: 40px;"></canvas>
+                    <p id="conclusionGrafico" style="margin-top: 20px; font-weight: bold;"></p>
+                </div>
+
+                </form>
+            </div>
+        </main>
+    </div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const rol = localStorage.getItem("rol"); // recuperar el rol guardado en login
+    const menuProyecciones = document.getElementById("menu-proyecciones");
+
+    // Si el rol es "usuario", ocultar el menú de Proyecciones
+    if (rol !== "admin" && menuProyecciones) {
+        menuProyecciones.style.display = "none";
+    }
+});
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const currentPath = window.location.pathname;
+        document.querySelectorAll('nav a').forEach(link => {
+            if (link.getAttribute("href") === currentPath) {
+                link.classList.add("active");
+            } else {
+                link.classList.remove("active");
+            }
+        });
+    });
+</script>
+    <script src="/js/reportar_sintomas.js"></script>
+</body>
+
+
+</html>
